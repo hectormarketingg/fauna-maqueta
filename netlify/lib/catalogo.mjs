@@ -5,71 +5,15 @@ export const PRODUCTOS = {
   "precio": 150000,
   "agotado": false,
   "straps": [
-   "Combinado",
-   "Café",
-   "Blanco"
-  ],
-  "foto": "img/mini-vinotinto-combinado-800.webp",
-  "fotos": {
-   "Combinado": "img/mini-vinotinto-combinado-800.webp",
-   "Café": "img/mini-vinotinto-cafe-800.webp",
-   "Blanco": "img/mini-vinotinto-blanco-800.webp"
-  }
- },
- "FAU-MINI-ROS": {
-  "nombre": "Fauna Mini Rosado",
-  "precio": 150000,
-  "agotado": false,
-  "straps": [
-   "Blanco"
-  ],
-  "foto": "img/mini-rosado-blanco-800.webp",
-  "fotos": {
-   "Blanco": "img/mini-rosado-blanco-800.webp"
-  }
- },
- "FAU-MINI-BEI": {
-  "nombre": "Fauna Mini Beige",
-  "precio": 150000,
-  "agotado": false,
-  "straps": [
    "Blanco",
-   "Combinado",
-   "Café"
-  ],
-  "foto": "img/mini-beige-blanco-800.webp",
-  "fotos": {
-   "Blanco": "img/mini-beige-blanco-800.webp",
-   "Combinado": "img/mini-beige-combinado-800.webp",
-   "Café": "img/mini-beige-cafe-800.webp"
-  }
- },
- "FAU-MINI-CEL": {
-  "nombre": "Fauna Mini Celeste",
-  "precio": 150000,
-  "agotado": false,
-  "straps": [
-   "Blanco"
-  ],
-  "foto": "img/mini-celeste-blanco-800.webp",
-  "fotos": {
-   "Blanco": "img/mini-celeste-blanco-800.webp"
-  }
- },
- "FAU-MINI-TER": {
-  "nombre": "Fauna Mini Terracota",
-  "precio": 150000,
-  "agotado": false,
-  "straps": [
-   "Combinado",
    "Café",
-   "Blanco"
+   "Combinado"
   ],
-  "foto": "img/mini-terracota-combinado-800.webp",
+  "foto": "img/mini-vinotinto-blanco-sel-640.webp",
   "fotos": {
-   "Combinado": "img/mini-terracota-combinado-800.webp",
-   "Café": "img/mini-terracota-cafe-800.webp",
-   "Blanco": "img/mini-terracota-blanco-800.webp"
+   "Blanco": "img/mini-vinotinto-blanco-sel-640.webp",
+   "Café": "img/mini-vinotinto-cafe-sel-640.webp",
+   "Combinado": "img/mini-vinotinto-combinado-sel-640.webp"
   }
  },
  "FAU-MINI-CHO": {
@@ -77,15 +21,47 @@ export const PRODUCTOS = {
   "precio": 150000,
   "agotado": false,
   "straps": [
+   "Blanco",
    "Café",
-   "Combinado",
-   "Blanco"
+   "Combinado"
   ],
-  "foto": "img/mini-chocolate-cafe-800.webp",
+  "foto": "img/mini-chocolate-blanco-sel-640.webp",
   "fotos": {
-   "Café": "img/mini-chocolate-cafe-800.webp",
-   "Combinado": "img/mini-chocolate-combinado-800.webp",
-   "Blanco": "img/mini-chocolate-blanco-800.webp"
+   "Blanco": "img/mini-chocolate-blanco-sel-640.webp",
+   "Café": "img/mini-chocolate-cafe-sel-640.webp",
+   "Combinado": "img/mini-chocolate-combinado-sel-640.webp"
+  }
+ },
+ "FAU-MINI-TER": {
+  "nombre": "Fauna Mini Terracota",
+  "precio": 150000,
+  "agotado": false,
+  "straps": [
+   "Blanco",
+   "Café",
+   "Combinado"
+  ],
+  "foto": "img/mini-terracota-blanco-sel-640.webp",
+  "fotos": {
+   "Blanco": "img/mini-terracota-blanco-sel-640.webp",
+   "Café": "img/mini-terracota-cafe-sel-640.webp",
+   "Combinado": "img/mini-terracota-combinado-sel-640.webp"
+  }
+ },
+ "FAU-MINI-NEG": {
+  "nombre": "Fauna Mini Negro",
+  "precio": 150000,
+  "agotado": false,
+  "straps": [
+   "Blanco",
+   "Café",
+   "Combinado"
+  ],
+  "foto": "img/mini-negro-blanco-sel-640.webp",
+  "fotos": {
+   "Blanco": "img/mini-negro-blanco-sel-640.webp",
+   "Café": "img/mini-negro-cafe-sel-640.webp",
+   "Combinado": "img/mini-negro-combinado-sel-640.webp"
   }
  },
  "FAU-MINI-AZU": {
@@ -97,39 +73,27 @@ export const PRODUCTOS = {
    "Café",
    "Combinado"
   ],
-  "foto": "img/mini-azul-blanco-800.webp",
+  "foto": "img/mini-azul-blanco-sel-640.webp",
   "fotos": {
-   "Blanco": "img/mini-azul-blanco-800.webp",
-   "Café": "img/mini-azul-cafe-800.webp",
-   "Combinado": "img/mini-azul-combinado-800.webp"
+   "Blanco": "img/mini-azul-blanco-sel-640.webp",
+   "Café": "img/mini-azul-cafe-sel-640.webp",
+   "Combinado": "img/mini-azul-combinado-sel-640.webp"
   }
  },
- "FAU-MINI-OLI": {
-  "nombre": "Fauna Mini Oliva",
+ "FAU-MINI-BEI": {
+  "nombre": "Fauna Mini Beige",
   "precio": 150000,
   "agotado": false,
   "straps": [
-   "Blanco"
-  ],
-  "foto": "img/mini-oliva-blanco-800.webp",
-  "fotos": {
-   "Blanco": "img/mini-oliva-blanco-800.webp"
-  }
- },
- "FAU-MINI-NEG": {
-  "nombre": "Fauna Mini Negro",
-  "precio": 150000,
-  "agotado": false,
-  "straps": [
-   "Combinado",
    "Blanco",
-   "Café"
+   "Café",
+   "Combinado"
   ],
-  "foto": "img/mini-negro-combinado-800.webp",
+  "foto": "img/mini-beige-blanco-sel-640.webp",
   "fotos": {
-   "Combinado": "img/mini-negro-combinado-800.webp",
-   "Blanco": "img/mini-negro-blanco-800.webp",
-   "Café": "img/mini-negro-cafe-800.webp"
+   "Blanco": "img/mini-beige-blanco-sel-640.webp",
+   "Café": "img/mini-beige-cafe-sel-640.webp",
+   "Combinado": "img/mini-beige-combinado-sel-640.webp"
   }
  },
  "FAU-MINI-TOP": {
@@ -139,9 +103,45 @@ export const PRODUCTOS = {
   "straps": [
    "Blanco"
   ],
-  "foto": "img/mini-topo-blanco-800.webp",
+  "foto": "img/mini-topo-blanco-sel-640.webp",
   "fotos": {
-   "Blanco": "img/mini-topo-blanco-800.webp"
+   "Blanco": "img/mini-topo-blanco-sel-640.webp"
+  }
+ },
+ "FAU-MINI-OLI": {
+  "nombre": "Fauna Mini Oliva",
+  "precio": 150000,
+  "agotado": false,
+  "straps": [
+   "Blanco"
+  ],
+  "foto": "img/mini-oliva-blanco-sel-640.webp",
+  "fotos": {
+   "Blanco": "img/mini-oliva-blanco-sel-640.webp"
+  }
+ },
+ "FAU-MINI-CEL": {
+  "nombre": "Fauna Mini Celeste",
+  "precio": 150000,
+  "agotado": false,
+  "straps": [
+   "Blanco"
+  ],
+  "foto": "img/mini-celeste-blanco-sel-640.webp",
+  "fotos": {
+   "Blanco": "img/mini-celeste-blanco-sel-640.webp"
+  }
+ },
+ "FAU-MINI-ROS": {
+  "nombre": "Fauna Mini Rosado",
+  "precio": 150000,
+  "agotado": false,
+  "straps": [
+   "Blanco"
+  ],
+  "foto": "img/mini-rosado-blanco-sel-640.webp",
+  "fotos": {
+   "Blanco": "img/mini-rosado-blanco-sel-640.webp"
   }
  },
  "FAU-MIDI-CHO": {
@@ -149,11 +149,11 @@ export const PRODUCTOS = {
   "precio": 220000,
   "agotado": false,
   "straps": [
-   "Combinado",
    "Blanco",
-   "Café"
+   "Café",
+   "Combinado"
   ],
-  "foto": "img/midi-chocolate-hombro-800.webp",
+  "foto": "img/midi-chocolate-sel-640.webp",
   "fotos": {}
  },
  "FAU-MIDI-BEI": {
@@ -161,11 +161,11 @@ export const PRODUCTOS = {
   "precio": 220000,
   "agotado": false,
   "straps": [
-   "Combinado",
    "Blanco",
-   "Café"
+   "Café",
+   "Combinado"
   ],
-  "foto": "img/midi-beige-mano-800.webp",
+  "foto": "img/midi-beige-sel-640.webp",
   "fotos": {}
  },
  "FAU-MIDI-CAP": {
@@ -173,11 +173,11 @@ export const PRODUCTOS = {
   "precio": 220000,
   "agotado": false,
   "straps": [
-   "Combinado",
    "Blanco",
-   "Café"
+   "Café",
+   "Combinado"
   ],
-  "foto": "img/midi-capuccino-mano-800.webp",
+  "foto": "img/midi-capuccino-sel-640.webp",
   "fotos": {}
  },
  "FAU-MIDI-NEG": {
@@ -185,11 +185,11 @@ export const PRODUCTOS = {
   "precio": 220000,
   "agotado": false,
   "straps": [
-   "Combinado",
    "Blanco",
-   "Café"
+   "Café",
+   "Combinado"
   ],
-  "foto": "img/midi-negro-mano-800.webp",
+  "foto": "img/midi-negro-sel-640.webp",
   "fotos": {}
  },
  "FAU-MIDI-AZU": {
@@ -197,11 +197,11 @@ export const PRODUCTOS = {
   "precio": 220000,
   "agotado": true,
   "straps": [
-   "Combinado",
    "Blanco",
-   "Café"
+   "Café",
+   "Combinado"
   ],
-  "foto": "img/midi-azul-lifestyle-800.webp",
+  "foto": "img/midi-azul-sel-640.webp",
   "fotos": {}
  }
 };

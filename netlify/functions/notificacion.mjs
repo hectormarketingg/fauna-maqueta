@@ -7,9 +7,11 @@ export async function registrar(pago, sitio) {
     "form-name": "pedidos", pedido: m.pedido, pago: String(pago.id), estado: cuadra ? (pago.live_mode === false ? "PRUEBA, no despachar" : "PAGADO") : "REVISAR: el valor pagado no coincide",
     nombre: m.nombre, email: m.email, telefono: m.telefono, departamento: m.departamento, ciudad: m.ciudad, direccion: m.direccion, indicaciones: m.indicaciones,
     productos: m.productos, total: String(pago.transaction_amount), envio: m.envio ? String(m.envio) : "No cobrado en la web",
+    clave: process.env.PEDIDOS_CLAVE || "SIN CLAVE: confirma el pago en Mercado Pago antes de despachar",
   };
   const r = await fetch(`${sitio}/`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(Object.entries(campos).map(([k, v]) => [k, v ?? ""])) });
   if (!r.ok) throw new Error(`no se pudo registrar el pedido (${r.status})`);
+  console.log("pedido registrado", m.pedido, pago.id); // sin datos personales
 }
 
 export default async (req) => {
