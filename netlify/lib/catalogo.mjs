@@ -1,7 +1,7 @@
 // Generado por build.py desde data/products.json y data/site.json. No editar a mano.
 export const PRODUCTOS = {
  "FAU-MINI-VIN": {
-  "nombre": "Fauna Mini Vinotinto",
+  "nombre": "Fauna mini vinotinto",
   "precio": 150000,
   "agotado": false,
   "straps": [
@@ -17,7 +17,7 @@ export const PRODUCTOS = {
   }
  },
  "FAU-MINI-CHO": {
-  "nombre": "Fauna Mini Chocolate",
+  "nombre": "Fauna mini chocolate",
   "precio": 150000,
   "agotado": false,
   "straps": [
@@ -33,7 +33,7 @@ export const PRODUCTOS = {
   }
  },
  "FAU-MINI-TER": {
-  "nombre": "Fauna Mini Terracota",
+  "nombre": "Fauna mini terracota",
   "precio": 150000,
   "agotado": false,
   "straps": [
@@ -49,7 +49,7 @@ export const PRODUCTOS = {
   }
  },
  "FAU-MINI-NEG": {
-  "nombre": "Fauna Mini Negro",
+  "nombre": "Fauna mini negro",
   "precio": 150000,
   "agotado": false,
   "straps": [
@@ -65,7 +65,7 @@ export const PRODUCTOS = {
   }
  },
  "FAU-MINI-AZU": {
-  "nombre": "Fauna Mini Azul",
+  "nombre": "Fauna mini azul",
   "precio": 150000,
   "agotado": false,
   "straps": [
@@ -81,7 +81,7 @@ export const PRODUCTOS = {
   }
  },
  "FAU-MINI-BEI": {
-  "nombre": "Fauna Mini Beige",
+  "nombre": "Fauna mini beige",
   "precio": 150000,
   "agotado": false,
   "straps": [
@@ -97,7 +97,7 @@ export const PRODUCTOS = {
   }
  },
  "FAU-MINI-TOP": {
-  "nombre": "Fauna Mini Topo",
+  "nombre": "Fauna mini topo",
   "precio": 150000,
   "agotado": false,
   "straps": [
@@ -109,7 +109,7 @@ export const PRODUCTOS = {
   }
  },
  "FAU-MINI-OLI": {
-  "nombre": "Fauna Mini Oliva",
+  "nombre": "Fauna mini oliva",
   "precio": 150000,
   "agotado": false,
   "straps": [
@@ -121,7 +121,7 @@ export const PRODUCTOS = {
   }
  },
  "FAU-MINI-CEL": {
-  "nombre": "Fauna Mini Celeste",
+  "nombre": "Fauna mini celeste",
   "precio": 150000,
   "agotado": false,
   "straps": [
@@ -133,7 +133,7 @@ export const PRODUCTOS = {
   }
  },
  "FAU-MINI-ROS": {
-  "nombre": "Fauna Mini Rosado",
+  "nombre": "Fauna mini rosado",
   "precio": 150000,
   "agotado": false,
   "straps": [
@@ -145,7 +145,7 @@ export const PRODUCTOS = {
   }
  },
  "FAU-MIDI-CHO": {
-  "nombre": "Fauna Midi Chocolate",
+  "nombre": "Fauna midi chocolate",
   "precio": 220000,
   "agotado": false,
   "straps": [
@@ -157,7 +157,7 @@ export const PRODUCTOS = {
   "fotos": {}
  },
  "FAU-MIDI-BEI": {
-  "nombre": "Fauna Midi Beige",
+  "nombre": "Fauna midi beige",
   "precio": 220000,
   "agotado": false,
   "straps": [
@@ -169,7 +169,7 @@ export const PRODUCTOS = {
   "fotos": {}
  },
  "FAU-MIDI-CAP": {
-  "nombre": "Fauna Midi Capuccino",
+  "nombre": "Fauna midi capuccino",
   "precio": 220000,
   "agotado": false,
   "straps": [
@@ -181,7 +181,7 @@ export const PRODUCTOS = {
   "fotos": {}
  },
  "FAU-MIDI-NEG": {
-  "nombre": "Fauna Midi Negro",
+  "nombre": "Fauna midi negro",
   "precio": 220000,
   "agotado": false,
   "straps": [
@@ -193,7 +193,7 @@ export const PRODUCTOS = {
   "fotos": {}
  },
  "FAU-MIDI-AZU": {
-  "nombre": "Fauna Midi Azul",
+  "nombre": "Fauna midi azul",
   "precio": 220000,
   "agotado": true,
   "straps": [

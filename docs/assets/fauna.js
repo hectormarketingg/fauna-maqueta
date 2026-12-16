@@ -16,20 +16,22 @@
   const vista = (p, strap) => (p.v || p.b) + CLAVE[strap]; /* el strap, visto en la Mini de ese tono */
   const set = (n, f, ws) => ws.map((w) => `${ROOT}img/${n}-${w}.${f} ${w}w`).join(", ");
   const pic = (n, tipo, sizes, alt = "") => {
-    const f = `${n}-${tipo}`, a = tipo === "sel" ? [160, 320, 640] : [480, 800, 1200, 1600], w = tipo === "sel" ? [320, 640] : [480, 800, 1600];
-    return `<picture><source type="image/avif" srcset="${set(f, "avif", a)}" sizes="${sizes}"><img src="${ROOT}img/${f}-${w[0]}.webp" srcset="${set(f, "webp", w)}" sizes="${sizes}" width="${w[w.length - 1]}" height="${tipo === "sel" ? 640 : 2000}" alt="${esc(alt)}"></picture>`;
+    const f = `${n}-${tipo}`, w = tipo === "sel" ? [160, 320, 640] : [480, 800, 1200, 1600];
+    return `<picture><img src="${ROOT}img/${f}-${w[1]}.webp" srcset="${set(f, "webp", w)}" sizes="${sizes}" width="${w[w.length - 1]}" height="${tipo === "sel" ? 640 : 2000}" alt="${esc(alt)}"></picture>`;
   };
-  const altDe = (p, s) => `${p.n} ${p.c} con strap de cuentas ${s === "Combinado" ? "combinado, café y blanco" : s.toLowerCase()}`;
-  /* Cambia una foto por otra: espera a que esté lista, entra encima y después sale la anterior. Gana el último toque. */
-  const cambiar = (caja, html, espera = 0) => {
+  const nombre = (p) => `${p.n} ${p.c.toLowerCase()}`;
+  const pinta = (el, k) => { el.className = el.className.replace(/\bc-\w+/, `c-${k}`); }; /* color de campo */
+  const altDe = (p, s) => `${nombre(p)} con strap de cuentas ${s === "Combinado" ? "combinado, café y blanco" : s.toLowerCase()}`;
+  /* Cambia un bolso por otro: espera a que esté listo, sale el anterior y entra el nuevo. Gana el último toque. */
+  const cambiar = (caja, html, espera = 0, listoYa = null) => {
     const turno = (caja._t = (caja._t || 0) + 1), t = document.createElement("template");
     t.innerHTML = html; const nueva = t.content.firstElementChild, im = $("img", nueva);
     im.style.opacity = 0; caja.append(nueva);
     const listo = im.decode ? im.decode().catch(() => {}) : Promise.resolve();
     listo.then(() => new Promise((z) => setTimeout(z, espera))).then(() => {
       if (turno !== caja._t) { nueva.remove(); return; }
-      im.style.opacity = ""; im.classList.add("entra");
-      setTimeout(() => { if (nueva.isConnected) [...caja.children].forEach((x) => { if (x !== nueva && x.matches("picture") && !(x.compareDocumentPosition(nueva) & 2)) x.remove(); }); }, calm ? 0 : 280);
+      $$("picture", caja).forEach((x) => { if (x !== nueva) { $("img", x).classList.add("sale-f"); setTimeout(() => x.remove(), calm ? 0 : 200); } });
+      if (listoYa) listoYa(); im.style.opacity = ""; im.classList.add("entra");
     });
   };
 
@@ -64,12 +66,12 @@
   const line = (l, i, edit) => {
     const p = CAT[l.sku], u = ficha(p, l.strap), otro = p.f && p.f !== l.strap;
     const cambia = edit && p.s.length > 1;
-    return `<div class="ln"><a class="ln__f" href="${u}" tabindex="-1" aria-hidden="true">${pic(raiz(p, l.strap), "sel", "(min-width:1000px) 200px, 132px")}</a><div>
-      <p class="ln__t"><a href="${u}">${esc(p.n)} ${esc(p.c)}</a><span>${cop(p.p * l.qty)}</span></p>
+    return `<div class="ln"><a class="ln__f c-${p.k}" href="${u}" tabindex="-1" aria-hidden="true">${pic(raiz(p, l.strap), "sel", "(min-width:1000px) 200px, 132px")}</a><div class="c-${p.k}">
+      <p class="ln__t"><a href="${u}">${esc(nombre(p))}</a><span>${cop(p.p * l.qty)}</span></p>
       <p class="ln__s">Strap ${esc(l.strap.toLowerCase())}${edit ? "" : `, cantidad ${l.qty}`}${cambia ? ` <button type="button" data-ch="${i}" aria-expanded="${abierto === i}">Cambiar</button>` : ""}</p>
       ${edit && l.qty > 1 ? `<p class="fine">${cop(p.p)} cada uno${l.qty >= MAX ? ". Cinco es el máximo por bolso" : ""}</p>` : ""}${otro ? `<p class="fine">En la foto, con strap ${esc(p.f.toLowerCase())}.</p>` : ""}
-      ${cambia && abierto === i ? `<div class="ops ops--strap" role="radiogroup" aria-label="Strap de cuentas">${p.s.map((s) => `<label class="op"><input type="radio" name="ln${i}" value="${s}" data-ls="${i}"${s === l.strap ? " checked" : ""}><span class="op__f">${pic(vista(p, s), "sel", "80px")}</span><span class="op__n">${s}</span></label>`).join("")}</div>` : ""}
-      ${edit ? `<div class="ln__c"><div class="qty"><button type="button" data-q="${i},-1" aria-label="Quitar uno" ${l.qty < 2 ? "disabled" : ""}>−</button><output aria-label="Cantidad">${l.qty}</output><button type="button" data-q="${i},1" aria-label="Agregar uno" ${l.qty >= MAX ? "disabled" : ""}>+</button></div><button type="button" class="ln__x" data-rm="${i}" aria-label="Quitar ${esc(p.n)} ${esc(p.c)}">Quitar</button></div>` : ""}</div></div>`;
+      ${cambia && abierto === i ? `<div class="ops ops--strap" role="radiogroup" aria-label="Strap">${p.s.map((s) => `<label class="op"><input type="radio" name="ln${i}" value="${s}" data-ls="${i}"${s === l.strap ? " checked" : ""}><span class="op__f">${pic(vista(p, s), "sel", "80px")}</span><span class="op__n">${s}</span></label>`).join("")}</div>` : ""}
+      ${edit ? `<div class="ln__c"><div class="qty"><button type="button" data-q="${i},-1" aria-label="Quitar uno" ${l.qty < 2 ? "disabled" : ""}>−</button><output aria-label="Cantidad">${l.qty}</output><button type="button" data-q="${i},1" aria-label="Agregar uno" ${l.qty >= MAX ? "disabled" : ""}>+</button></div><button type="button" class="ln__x" data-rm="${i}" aria-label="Quitar ${esc(nombre(p))}">Quitar</button></div>` : ""}</div></div>`;
   };
   const Z = window.FAUNA_ENVIO || {}, DM = "https://ig.me/m/fauna.col";
   const ship = (t) => (Z.modo !== "fijo" ? null : Z.gratis_desde && t >= Z.gratis_desde ? 0 : Z.valor);
@@ -85,7 +87,7 @@
     const l = bag.read(), n = l.reduce((a, x) => a + x.qty, 0), t = bag.total(l) + (ship(bag.total(l)) || 0);
     $$("[data-cart-count]").forEach((x) => { x.textContent = n ? `(${n})` : ""; });
     $$("[data-cart-open]").forEach((x) => x.setAttribute("aria-label", n ? `Bolsa, ${cuantos(n)}` : "Bolsa, vacía"));
-    $$("[data-cart-lines]").forEach((x) => { x.innerHTML = l.length ? l.map((y, i) => line(y, i, true)).join("") : `<div class="mt"><p>Todavía no has elegido un bolso.</p><a class="btn btn--line" href="${ROOT}tienda/">Ver todos los bolsos</a></div>`; });
+    $$("[data-cart-lines]").forEach((x) => { x.innerHTML = l.length ? l.map((y, i) => line(y, i, true)).join("") : `<div class="mt"><a class="btn btn--line" href="${ROOT}tienda/">Catálogo</a></div>`; });
     $$("[data-cart-foot]").forEach((x) => { x.hidden = !l.length; x.innerHTML = l.length ? sum(l) + `<a class="btn" href="${ROOT}checkout/">Finalizar compra</a>${x.closest(".drawer") ? `<a class="lnk" href="${ROOT}bolsa/">Ver la bolsa</a>` : ""}` : ""; });
     const dt = $("[data-drawer-t]"), h1 = $(".pg-cart h1"), vacia = "Tu bolsa está vacía";
     if (dt && (!l.length || dt.textContent === vacia)) dt.textContent = l.length ? "Tu bolsa" : vacia;
@@ -145,25 +147,12 @@
   });
   document.addEventListener("change", (e) => { const x = e.target; if (x.dataset.ls !== undefined) { const r = x.closest("[data-cart-lines]"), i = +x.dataset.ls; bag.strap(i, x.value); ($(`[data-ls="${i}"]:checked`, r) || tabbable(r)[0])?.focus(); } });
   addEventListener("pageshow", (e) => {
-    if (e.persisted) { if (layer) close(false); [menu, cajon, scrim, $("[data-mega]")].forEach((x) => { if (x) { x.hidden = true; x.classList.remove("sale"); } }); }
+    if (e.persisted) { if (layer) close(false); [menu, cajon, scrim].forEach((x) => { if (x) { x.hidden = true; x.classList.remove("sale"); } }); }
     $$("[data-vt] img").forEach((i) => { i.style.viewTransitionName = ""; }); draw();
   });
 
   /* ---------- Encabezado ---------- */
   if (hdr) { const linea = () => hdr.classList.toggle("is-on", scrollY > 24); addEventListener("scroll", linea, { passive: true }); linea(); }
-  const mega = $("[data-mega]"), puerta = $("[data-mega-on]");
-  if (mega && matchMedia("(hover:hover) and (min-width:1000px)").matches) {
-    let t = 0, listo = false; /* al llegar con el cursor ya encima no se abre solo */
-    document.addEventListener("mousemove", (e) => { if (!puerta.contains(e.target)) listo = true; }, { passive: true });
-    const abre = () => { clearTimeout(t); if (!listo) return; t = setTimeout(() => {
-      const g = $("[data-mega-g]", mega);
-      if (!g.children.length) g.innerHTML = Object.values(CAT).filter((p) => p.m === "mini").map((p) => `<a href="${p.u}"><span>${pic(raiz(p, "Blanco"), "sel", "10vw", "")}</span>${p.c}</a>`).join("");
-      mega.classList.remove("sale"); mega.hidden = false;
-    }, 120); };
-    const cierra = () => { clearTimeout(t); t = setTimeout(() => { if (!mega.hidden) salir(mega); }, 200); };
-    [puerta, mega].forEach((x) => { x.addEventListener("mouseenter", abre); x.addEventListener("mouseleave", cierra); });
-    addEventListener("keydown", (e) => { if (e.key === "Escape") cierra(); });
-  }
 
   /* ---------- Inicio: la Mini, comprable ---------- */
   const buy = $("[data-buy]");
@@ -172,8 +161,9 @@
     let strap = f.strap.value;
     const ver = () => {
       const p = CAT[f.tono.value];
-      $("[data-buy-tono]", buy).textContent = p.c; $("[data-buy-strap]", buy).textContent = p.s.length > 1 ? strap : "Blanco, el único en este tono"; $("[data-buy-link]", buy).href = ficha(p, strap);
-      cambiar(vista, pic(raiz(p, strap), "estudio", "(min-width:1000px) 58vw, 100vw", altDe(p, strap)));
+      $("[data-buy-tono]", buy).textContent = p.c; $("[data-buy-strap]", buy).textContent = strap; $("[data-buy-link]", buy).href = ficha(p, strap);
+      $("[data-buy-nombre]", buy).textContent = p.c.toLowerCase(); $("[data-buy-num]", buy).textContent = String([...f.tono].findIndex((x) => x.checked) + 1).padStart(2, "0");
+      cambiar(vista, pic(raiz(p, strap), "estudio", "(min-width:1000px) 58vw, 100vw", altDe(p, strap)), 0, () => pinta(buy, p.k));
     };
     let deseado = strap;
     f.addEventListener("change", (e) => {
@@ -196,8 +186,8 @@
     const s = verf.ver.value;
     $$(".card[data-sku]", $("[data-grid]")).forEach((c, i) => {
       const p = CAT[c.dataset.sku];
-      cambiar($(".card__a", c), pic(raiz(p, s), "estudio", "(min-width:1000px) 23vw, 46vw", altDe(p, s)), i * 30);
-      $("a", c).href = ficha(p, s); const b = $(".card__b", c); if (b) b.style.display = s === "Blanco" ? "" : "none";
+      cambiar($(".card__a", c), pic(raiz(p, s), "estudio", "(min-width:1000px) 25vw, 50vw"), i * 40);
+      $("a", c).href = ficha(p, s);
     });
   });
 
@@ -243,7 +233,7 @@
     f.addEventListener("submit", (e) => { e.preventDefault(); agregar(sku, strap()); });
     const bb = $("[data-buybar]"), main = $("[data-add]", f), fin = $(".ftr");
     if (bb && main) {
-      const pon = () => bb.classList.toggle("is-on", main.getBoundingClientRect().bottom < 64 && fin.getBoundingClientRect().top > innerHeight);
+      const pon = () => bb.classList.toggle("is-on", main.getBoundingClientRect().bottom < 64 && fin.getBoundingClientRect().top > innerHeight * 0.6);
       ["scroll", "resize"].forEach((x) => addEventListener(x, pon, { passive: true })); pon();
       $("[data-buybar-add]").addEventListener("click", () => agregar(sku, strap()));
     }
@@ -353,7 +343,7 @@
           if (r.ok) {
             const d = await r.json(), det = [["Pedido", d.pedido], ["Total pagado", `${cop(d.total)} COP`]];
             if (Z.modo !== "fijo") det.push(["Envío", "Se paga aparte"]);
-            if (d.estado === "approved") { cerrar(true); say("Ya es tuyo", `Mercado Pago aprobó tu pago y recibimos tu pedido.${Z.modo !== "fijo" ? " El envío depende de tu ciudad y lo coordinamos contigo." : ""} Guarda el número por si necesitas escribirnos.`, det); return; }
+            if (d.estado === "approved") { cerrar(true); say("Pago aprobado", `Mercado Pago aprobó tu pago y recibimos tu pedido.${Z.modo !== "fijo" ? " El envío depende de tu ciudad y lo coordinamos contigo." : ""} Guarda el número por si necesitas escribirnos.`, det); return; }
             if (d.estado === "rejected" || d.estado === "cancelled") { say("El pago no fue aprobado", `No se hizo ningún cobro. Prueba con otra tarjeta o consulta con tu banco.${guardada()}`); retry(); return; }
             if (d.estado === "refunded" || d.estado === "charged_back") { say("Este pago fue devuelto", "Mercado Pago registra la devolución de este pedido. Si tienes dudas, escríbenos con este número.", [["Pedido", d.pedido]]); return; }
             if (k === 3) { cerrar(true); say("Tu pago está en revisión", "Mercado Pago lo está validando y te avisará por correo. No tienes que pagar de nuevo.", [["Pedido", d.pedido]]); return; }
@@ -372,7 +362,7 @@
     if (!f.autorizacion.checked) { m.textContent = "Falta tu autorización para escribirte."; return; }
     try {
       const r = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(f)) });
-      if (!r.ok) throw 0; m.textContent = "Listo. Te escribimos cuando haya tonos nuevos."; f.reset();
+      if (!r.ok) throw 0; m.textContent = "Listo."; f.reset();
     } catch { m.textContent = "La suscripción aún no está activa y tu correo no se guardó. Síguenos en Instagram mientras tanto."; }
   }));
 
