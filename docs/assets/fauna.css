@@ -146,6 +146,12 @@ legend,.leg{font-size:.8125rem;font-style:italic;letter-spacing:.06em;text-trans
 .mos .foto--g a,.mos .foto--g>picture>img,.med .foto--a a{position:absolute;inset:0}.foto--g{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}@media(max-width:999px){.foto--g{aspect-ratio:4/5}}
 @media(hover:hover){.card__a img{transition:transform .7s var(--e)}.card a:hover .card__a img{transform:rotate(-5deg) scale(1.05)}.foto a:hover img{transform:scale(1.05)}}
 
+/* Álbum de @fauna.col: en celular se desliza, en computador es una pared */
+.alb{overflow:hidden}.alb__g{display:flex;gap:var(--k);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.alb__g::-webkit-scrollbar{display:none}.alb .foto{flex:0 0 72vw;scroll-snap-align:center}.alb .foto:first-child{scroll-snap-align:start}
+.alb__e{position:absolute;left:10px;bottom:10px;background:rgb(20 14 9/.78);color:#FFFBF7;font-size:.8125rem;font-weight:600;line-height:1;padding:9px 12px;border-radius:99px}
+@media(min-width:700px){.alb .foto{flex-basis:38vw}}
+@media(min-width:1000px){.alb__g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-flow:dense;overflow:visible}.alb .alb__m{grid-column:3/5;grid-row:1/3;aspect-ratio:auto}.alb__m a{position:absolute;inset:0}}
+
 /* Su catálogo, vivo */
 .cat{isolation:isolate;position:relative;overflow:hidden;background:var(--c);color:var(--t);--marca:var(--t);--lecho:var(--c);--raya:color-mix(in srgb,var(--t) 28%,transparent);transition:background-color .5s,color .5s;padding:0 var(--g) 56px;margin-top:var(--k)}
 .cat>*:not(.perro){position:relative}.cat>.perro{z-index:-1;width:190vw;left:-52vw;top:90px;transition:color .5s}
